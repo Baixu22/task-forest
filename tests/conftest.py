@@ -6,6 +6,11 @@ from pathlib import Path
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
+# Frozen run evidence uses canonical paths, including Windows 8.3 TEMP aliases.
+_temp_root = str(Path(tempfile.gettempdir()).resolve())
+tempfile.tempdir = _temp_root
+for _variable in ("TMPDIR", "TEMP", "TMP"):
+    os.environ[_variable] = _temp_root
 _registry = tempfile.TemporaryDirectory(prefix="task-forest-test-registry-")
 atexit.register(_registry.cleanup)
 path = Path(_registry.name) / "workflows.json"

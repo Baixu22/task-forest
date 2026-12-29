@@ -8,6 +8,7 @@ import stat
 import subprocess
 import sys
 import tempfile
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
@@ -40,6 +41,18 @@ class ScratchTests(unittest.TestCase):
 
     def clean(self):
         return recovery.remove_run_scratch(self.path, self.run, self.base)
+
+    def test_pinned_directory_checks_full_width_identity(self):
+        import _winapi
+
+        info = self.path.lstat()
+        handle, _ = recovery._open_pinned_dir(self.path, info, self.path.resolve())
+        _winapi.CloseHandle(handle)
+        for field, bit in (("st_dev", 32), ("st_ino", 64)):
+            changed = SimpleNamespace(st_dev=info.st_dev, st_ino=info.st_ino)
+            setattr(changed, field, getattr(changed, field) ^ (1 << bit))
+            with self.subTest(field=field), self.assertRaisesRegex(PermissionError, "identity_changed"):
+                recovery._open_pinned_dir(self.path, changed, self.path.resolve())
 
     def readonly(self, path):
         path.parent.mkdir(parents=True, exist_ok=True)

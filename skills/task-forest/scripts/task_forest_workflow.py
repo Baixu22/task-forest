@@ -1,5 +1,6 @@
 """Task Forest's read-only execution view and queue capability check (stdlib only)."""
 
+from contextlib import closing
 from datetime import datetime
 import hashlib
 import importlib.util
@@ -148,7 +149,7 @@ def verify_reconciled_timeout_settlement(receipt, job, control, resource_path):
         )
         if not original_ok:
             return {"verified": False, "reason": "original_queue_receipt_mismatch", "waitReasons": []}
-        with sqlite3.connect(Path(control["resourceDb"]).resolve().as_uri() + "?mode=ro", uri=True, timeout=5) as conn:
+        with closing(sqlite3.connect(Path(control["resourceDb"]).resolve().as_uri() + "?mode=ro", uri=True, timeout=5)) as conn:
             conn.row_factory = sqlite3.Row
             row = conn.execute("SELECT * FROM runs WHERE run_id=?", (run_id,)).fetchone()
             if row is None:
@@ -196,7 +197,7 @@ def verify_resource_receipt(receipt, job):
                 and Path(data.get("worktree", "")).resolve() == Path(job["cwd"]).resolve()
                 and data.get("queue_job_id") == job["id"]
                 and data.get("requested_memory_mib") == control["memoryMiB"])
-    with sqlite3.connect(Path(control["resourceDb"]).resolve().as_uri() + "?mode=ro", uri=True, timeout=5) as conn:
+    with closing(sqlite3.connect(Path(control["resourceDb"]).resolve().as_uri() + "?mode=ro", uri=True, timeout=5)) as conn:
         conn.row_factory = sqlite3.Row
         row = conn.execute("SELECT * FROM runs WHERE run_id=?", (data.get("run_id"),)).fetchone()
         if row is None:
@@ -438,7 +439,7 @@ def interrupted_without_receipt_fact(job, route, snapshot, queue_connection=None
         if queue_connection is None:
             if not queue_db.is_file() or queue_db.is_symlink():
                 return None
-            with sqlite3.connect(queue_db.as_uri() + "?mode=ro", uri=True, timeout=5) as queue:
+            with closing(sqlite3.connect(queue_db.as_uri() + "?mode=ro", uri=True, timeout=5)) as queue:
                 queue.execute("BEGIN")
                 meta_rows, event_rows, expected = _interruption_snapshot(queue, original)
         else:
@@ -483,7 +484,7 @@ def interrupted_without_receipt_fact(job, route, snapshot, queue_connection=None
         if (not stat.S_ISREG(resource_stat.st_mode) or resource_db.is_symlink()
             or getattr(resource_stat, "st_file_attributes", 0) & 0x400):
             return None
-        with sqlite3.connect(resource_db.as_uri() + "?mode=ro", uri=True, timeout=5) as resources:
+        with closing(sqlite3.connect(resource_db.as_uri() + "?mode=ro", uri=True, timeout=5)) as resources:
             resources.row_factory = sqlite3.Row
             rows = resources.execute("SELECT * FROM runs WHERE run_id=?", (run_id,)).fetchall()
             resource_events = [dict(row) for row in resources.execute(
@@ -516,7 +517,7 @@ def interrupted_without_receipt_fact(job, route, snapshot, queue_connection=None
             return None
         try:
             if queue_connection is None:
-                with sqlite3.connect(queue_db.as_uri() + "?mode=ro", uri=True, timeout=5) as qconn:
+                with closing(sqlite3.connect(queue_db.as_uri() + "?mode=ro", uri=True, timeout=5)) as qconn:
                     recovery._verify_interrupted_resource_events(
                         resources, rows[0], resource_details, queue_conn=qconn,
                     )
@@ -699,7 +700,7 @@ def legacy_prelaunch_refusal_before_activation(job, enabled_at, route):
         if (not stat.S_ISREG(db_stat.st_mode) or db_path.is_symlink()
             or getattr(db_stat, "st_file_attributes", 0) & 0x400):
             return False
-        with sqlite3.connect(db_path.as_uri() + "?mode=ro", uri=True, timeout=5) as conn:
+        with closing(sqlite3.connect(db_path.as_uri() + "?mode=ro", uri=True, timeout=5)) as conn:
             conn.row_factory = sqlite3.Row
             events = conn.execute(
                 "SELECT seq, at, kind, data FROM events WHERE subject=? ORDER BY seq",
@@ -933,7 +934,7 @@ def _task_events(conn, ids, after):
 
 def view(route, session_id=None, task=None, after=0, limit=20, tasks=None, *, include_events=True, lightweight=False):
     from claim_continuity import checkpoints, pending
-    with connection(route["state"]) as conn:
+    with closing(connection(route["state"])) as conn:
         conn.execute("BEGIN")
         records = [record for record in (checkpoints(conn) if include_events else [])
                    if (not session_id or record["sessionId"] == session_id)
@@ -1071,7 +1072,7 @@ def authorize_run(args):
     job_id = os.environ.get("RESOURCE_QUEUE_JOB_ID")
     token = os.environ.get("RESOURCE_QUEUE_LEASE_TOKEN")
     if state and job_id and token:
-        with connection(state) as conn:
+        with closing(connection(state)) as conn:
             row = conn.execute("SELECT data FROM jobs WHERE id=?", (job_id,)).fetchone()
             if not row:
                 raise ValueError("资源队列作业不存在。")

@@ -4,6 +4,7 @@ from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing
 import json
 from pathlib import Path
+import sqlite3
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -12,6 +13,7 @@ from claim_continuity import checkpoints, writer
 import codex_hooks
 import continuation_checkpoint as cp
 from task_forest_workflow import connection, view
+import task_forest_workflow as workflow
 
 
 class CheckpointTests(unittest.TestCase):
@@ -39,6 +41,21 @@ class CheckpointTests(unittest.TestCase):
     def read(self):
         with closing(connection(self.root)) as db:
             return checkpoints(db)[0]
+
+    def test_readonly_view_closes_connection_without_garbage_collection(self):
+        opened = []
+
+        def tracked(state):
+            db = connection(state)
+            opened.append(db)
+            return db
+
+        with patch.object(workflow, "connection", side_effect=tracked):
+            view(self.route, "owner")
+        self.assertTrue(opened)
+        for db in opened:
+            with self.assertRaises(sqlite3.ProgrammingError):
+                db.execute("SELECT 1")
 
     def save(self, **overrides):
         return cp.save(self.route, self.node, dict(self.payload, **overrides))

@@ -1,5 +1,6 @@
 """Queue integration with the installed Task Forest runner."""
 
+from contextlib import closing
 from datetime import datetime, timezone
 import importlib.util
 import json
@@ -84,7 +85,7 @@ def binding(job, policy, nodes=None):
     if claim.get("epoch") != epoch or (node.get("claim_epoch") is not None and node["claim_epoch"] != epoch):
         return None, [{"code": "claim_epoch_mismatch", "taskId": task}]
     # The old side of an epoch-zero handoff still has a null version.
-    with connection(policy["state"]) as db:
+    with closing(connection(policy["state"])) as db:
         if pending(db, task):
             return None, [{"code": "claim_transfer_pending", "taskId": task}]
     if not session or claim.get("session_id") != session:
@@ -204,7 +205,6 @@ def snapshot(policy):
     path = Path(policy["resourceDb"])
     facts = {"reservedMiB": 0, "residualMiB": 0}
     if path.exists():
-        from contextlib import closing
         api = runner_api(policy)
         with closing(sqlite3.connect(path.as_uri() + "?mode=ro", uri=True, timeout=5)) as conn:
             facts = queue_policy.reservations(conn, api)

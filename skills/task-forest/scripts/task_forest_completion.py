@@ -226,7 +226,7 @@ def authorize_completion(route, task, session, proposal, nodes):
         return None
     if Path(state).resolve() != Path(route["state"]).resolve():
         return None
-    with sqlite3.connect(Path(state).resolve().joinpath("queue.sqlite3").as_uri() + "?mode=ro", uri=True) as db:
+    with closing(sqlite3.connect(Path(state).resolve().joinpath("queue.sqlite3").as_uri() + "?mode=ro", uri=True)) as db:
         record = db.execute("SELECT data FROM jobs WHERE id=?", (job_id,)).fetchone()
         policy = json.loads(db.execute("SELECT data FROM meta WHERE key='workflow'").fetchone()[0])
     if not record:
@@ -252,7 +252,7 @@ def authorize_completion(route, task, session, proposal, nodes):
         or Path(control.get("resourceDb", "")).resolve() != Path(policy["resourceDb"]).resolve()
         or control.get("command") != job["argv"]):
         raise ValueError("completion resource control differs from the job")
-    with sqlite3.connect(Path(policy["resourceDb"]).resolve().as_uri() + "?mode=ro", uri=True) as db:
+    with closing(sqlite3.connect(Path(policy["resourceDb"]).resolve().as_uri() + "?mode=ro", uri=True)) as db:
         db.row_factory = sqlite3.Row
         rows = [dict(row) for row in db.execute(
             "SELECT * FROM runs WHERE status='running' AND session_id=? AND task_id=?",

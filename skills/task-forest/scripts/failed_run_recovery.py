@@ -1198,38 +1198,27 @@ def _win_final_path(handle):
 def _open_pinned_dir(path, info, root, root_final=None):
     """Pin an owned Windows directory without FILE_SHARE_DELETE to block junction swaps."""
     import _winapi
-    import ctypes
-    from ctypes import wintypes
-
-    class _ByHandleFileInfo(ctypes.Structure):
-        _fields_ = [
-            ("dwFileAttributes", wintypes.DWORD),
-            ("ftCreationTime", wintypes.FILETIME),
-            ("ftLastAccessTime", wintypes.FILETIME),
-            ("ftLastWriteTime", wintypes.FILETIME),
-            ("dwVolumeSerialNumber", wintypes.DWORD),
-            ("nFileSizeHigh", wintypes.DWORD),
-            ("nFileSizeLow", wintypes.DWORD),
-            ("nNumberOfLinks", wintypes.DWORD),
-            ("nFileIndexHigh", wintypes.DWORD),
-            ("nFileIndexLow", wintypes.DWORD),
-        ]
+    import msvcrt
 
     # FILE_LIST_DIRECTORY | FILE_READ_ATTRIBUTES, FILE_SHARE_READ | FILE_SHARE_WRITE (no DELETE),
     # OPEN_EXISTING, FILE_FLAG_BACKUP_SEMANTICS | FILE_FLAG_OPEN_REPARSE_POINT.
     handle = _winapi.CreateFile(str(path), 0x81, 3, 0, 3, 0x02200000, 0)
     try:
-        fi = _ByHandleFileInfo()
-        get_info = ctypes.WinDLL("kernel32", use_last_error=True).GetFileInformationByHandle
-        get_info.argtypes = (wintypes.HANDLE, ctypes.POINTER(_ByHandleFileInfo))
-        get_info.restype = wintypes.BOOL
-        if not get_info(handle, ctypes.byref(fi)):
-            raise ctypes.WinError(ctypes.get_last_error())
-        ino = (fi.nFileIndexHigh << 32) | fi.nFileIndexLow
-        if (not (fi.dwFileAttributes & stat.FILE_ATTRIBUTE_DIRECTORY)
-                or (fi.dwFileAttributes & REPARSE_POINT)
-                or ino != info.st_ino
-                or fi.dwVolumeSerialNumber != info.st_dev):
+        process = _winapi.GetCurrentProcess()
+        duplicate = _winapi.DuplicateHandle(process, handle, process, 0, False, _winapi.DUPLICATE_SAME_ACCESS)
+        try:
+            fd = msvcrt.open_osfhandle(duplicate, os.O_RDONLY | os.O_NOINHERIT)
+        except BaseException:
+            _winapi.CloseHandle(duplicate)
+            raise
+        try:
+            current = os.fstat(fd)
+        finally:
+            os.close(fd)
+        # Compare Python's full-width volume and file IDs without narrowing to DWORD.
+        if (not stat.S_ISDIR(current.st_mode)
+                or getattr(current, "st_file_attributes", 0) & REPARSE_POINT
+                or not os.path.samestat(info, current)):
             raise PermissionError("directory_reparse_or_identity_changed")
         final_path = _win_final_path(handle)
         if root_final is not None:

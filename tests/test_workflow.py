@@ -2593,6 +2593,8 @@ continuity.writer = interrupted""",
                 result = self.conn.__exit__(*args)
                 self.conn.close()
                 return result
+            def close(self):
+                self.conn.close()
             def execute(self, sql, *args):
                 if "SELECT COALESCE(MAX(seq)" in sql:
                     test.add("concurrent")

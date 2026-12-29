@@ -4,7 +4,9 @@
 
 ## 已观察结果
 
-- Windows、Python 3.10.3：336 项测试通过，270 个子测试通过，1 项跳过。
+- 首次提取基线（Windows、Python 3.10.3）：336 项测试通过，270 个子测试通过，1 项跳过。
+- CI 兼容专项在 Python 3.13.13 的 Windows 8.3 临时目录环境下得到 114 项通过、177 个子测试通过；文件身份、连接关闭和并发读取专项在 Python 3.10.3、3.13.13 各得到 19 项通过、5 个子测试通过。
+- 新增全宽文件身份与即时数据库连接关闭回归；完整套件在 GitHub Actions 的 Windows 3.10、3.13 矩阵执行，Linux 执行可移植核心测试。对应提交的最终结果以 Actions 为准。
 - 跳过项为真实 Codex App Server 验收，需显式配置 `TF1052_LIVE_CODEX_BINARY`；模拟协议与本地 WebSocket 集成测试已运行。
 - Skill Creator 的 `quick_validate.py` 和本仓库 `tools/validate.py` 均通过。
 - 分发测试覆盖脱离源码仓库的独立安装、含空格路径、重复安装、升级备份、切换失败回滚、Hook 合并和注册队列升级保护。
@@ -15,14 +17,14 @@
 
 ## 安装包
 
-`task-forest-0.1.0.zip` 包含 43 个文件，共 253920 字节。两次独立打包结果逐字节一致，并已检查 ZIP 完整性与路径边界。
+`task-forest-0.1.0.zip` 包含 43 个文件，归档大小为 253842 字节。两次独立打包结果逐字节一致，并已检查 ZIP 完整性与路径边界。
 
-文件顺序按 POSIX 相对路径固定，ZIP 使用固定时间戳与 Unix 文件属性；本地 Windows 与 GitHub Ubuntu 构建的 SHA-256 相同。
+文件顺序按 POSIX 相对路径固定，ZIP 使用固定时间戳与 Unix 文件属性；可将 GitHub Ubuntu 构建产物与下列 SHA-256 对照验证。
 
 SHA-256：
 
 ~~~text
-f219845fdb1fb72ad06c80f30391e9dc92b7fafc5684eb14ceb6d6cb275d68dc
+fdbcab757bab10e83feed38e4768ad546a6aa17b0bae74348bb45887203734b3
 ~~~
 
 原始测试 XML、资源回执与包核验记录保留在本地 `artifacts/`，运行状态不进入源码仓库。GitHub Actions 会针对提交重新执行验证并保存测试与安装包产物；远端结果以对应工作流为准。
