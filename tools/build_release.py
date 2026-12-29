@@ -14,11 +14,12 @@ def build(output):
     archive = output / ("task-forest-" + version + ".zip")
     skill = ROOT / "skills/task-forest"
     with zipfile.ZipFile(archive, "w", compression=zipfile.ZIP_DEFLATED) as bundle:
-        for path in sorted(skill.rglob("*")):
+        for path in sorted(skill.rglob("*"), key=lambda item: item.relative_to(skill).as_posix()):
             if not path.is_file() or "__pycache__" in path.parts or path.suffix == ".pyc":
                 continue
             info = zipfile.ZipInfo("task-forest/" + path.relative_to(skill).as_posix(), (2026, 1, 1, 0, 0, 0))
             info.compress_type = zipfile.ZIP_DEFLATED
+            info.create_system = 3
             info.external_attr = 0o100644 << 16
             bundle.writestr(info, path.read_bytes())
     checksum = hashlib.sha256(archive.read_bytes()).hexdigest()

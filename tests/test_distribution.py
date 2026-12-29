@@ -81,6 +81,8 @@ def test_archive_is_reproducible_and_self_contained(tmp_path):
     assert first.read_bytes() == second.read_bytes()
     assert checksum.read_text().split()[0] == hashlib.sha256(first.read_bytes()).hexdigest()
     with zipfile.ZipFile(first) as bundle:
+        assert bundle.namelist() == sorted(bundle.namelist())
+        assert all(info.create_system == 3 for info in bundle.infolist())
         names = set(bundle.namelist())
         for required in ('SKILL.md', 'LICENSE', 'requirements.txt', 'scripts/task_forest.py',
                          'scripts/resource_queue.py', 'scripts/queue_policy.py'):
