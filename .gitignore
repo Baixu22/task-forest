@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.agent-workbench/
+artifacts/
+dist/
+*.sqlite3*
+*.log
+.env
+.env.*
+!.env.example

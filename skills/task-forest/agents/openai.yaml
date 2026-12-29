@@ -1,0 +1,4 @@
+interface:
+  display_name: "Task Forest"
+  short_description: "Task graphs, ownership, and managed Windows commands"
+  default_prompt: "Use $task-forest to maintain task ownership, inspect capacity before heavy Windows commands, and verify execution receipts and reclamation."

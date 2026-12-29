@@ -1,0 +1,7 @@
+Task Forest is extracted from the owner's installed Codex task-forest skill
+and the local resource queue developed alongside VerseClaw.
+
+The original MIT license and copyright notice are preserved in LICENSE.
+docs/extraction-baseline.json records the SHA-256 digests of the extraction inputs.
+Project task graphs, claims, receipts, local databases, credentials, and model
+provider settings are runtime data and are not part of this distribution.

@@ -1,0 +1,4 @@
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["skills/task-forest/scripts", "tools", "tests"]
+addopts = "-ra"

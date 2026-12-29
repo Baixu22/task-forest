@@ -1,0 +1,5 @@
+-r skills/task-forest/requirements.txt
+pytest>=8,<10
+PyYAML>=6,<7
+websocket-client>=1.8,<2
+websockets>=14,<17

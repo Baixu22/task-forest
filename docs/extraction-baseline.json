@@ -1,0 +1,391 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-29T08:45:31.246248+00:00",
+  "baseline": "Installed Codex task-forest and its registered queue runtime",
+  "queueVersion": "pkg-tf0933-settle-prelaunch2-20261226",
+  "note": "Hashes identify extraction inputs before standalone portability changes.",
+  "files": [
+    {
+      "path": "skills/task-forest/agents/openai.yaml",
+      "origin": "installed-codex-skill",
+      "sourceFile": "openai.yaml",
+      "sha256": "eb2e8338b68f033ed631a939f1d2c3524995fa3954de0ce9c37b32f824d0c0c3",
+      "bytes": 352
+    },
+    {
+      "path": "skills/task-forest/references/concurrency.md",
+      "origin": "installed-codex-skill",
+      "sourceFile": "concurrency.md",
+      "sha256": "3e4a1ad38ce1989f5664280a4fdbe42101d40774b637cb74d2dff4e457ae39a6",
+      "bytes": 4442
+    },
+    {
+      "path": "skills/task-forest/references/goal-alignment.md",
+      "origin": "installed-codex-skill",
+      "sourceFile": "goal-alignment.md",
+      "sha256": "0cf9ee71953feefb41ce8aadd88222050037e834f689041806e918c6ce2360b3",
+      "bytes": 6234
+    },
+    {
+      "path": "skills/task-forest/references/integration-contract.md",
+      "origin": "installed-codex-skill",
+      "sourceFile": "integration-contract.md",
+      "sha256": "1d15d920989645604a8d1dd5d9c03c256b821375e7a2d34ef1b67498ea9b36a0",
+      "bytes": 1540
+    },
+    {
+      "path": "skills/task-forest/references/node-types.md",
+      "origin": "installed-codex-skill",
+      "sourceFile": "node-types.md",
+      "sha256": "b6499042199e0a0d2b8e5932c93a06d394205c1dc7206e2d60bd71f317e0b9be",
+      "bytes": 1266
+    },
+    {
+      "path": "skills/task-forest/references/resource-management.md",
+      "origin": "installed-codex-skill",
+      "sourceFile": "resource-management.md",
+      "sha256": "49d592c3403aa9b3b27a0331a888cb446dcd3bdcf6560793c7e258716f6eaffb",
+      "bytes": 8539
+    },
+    {
+      "path": "skills/task-forest/references/schema.md",
+      "origin": "installed-codex-skill",
+      "sourceFile": "schema.md",
+      "sha256": "ee235c8f3e46a3df394cfed277e05272b62a9e8cd59b9bad95f5838f890386a3",
+      "bytes": 5540
+    },
+    {
+      "path": "skills/task-forest/references/session-close-workflow.md",
+      "origin": "installed-codex-skill",
+      "sourceFile": "session-close-workflow.md",
+      "sha256": "38df699c109977ddd2bc86aeff4c35f9d4fe05569d1ef7f8bf24819f9f082160",
+      "bytes": 1605
+    },
+    {
+      "path": "skills/task-forest/scripts/claim_continuity.py",
+      "origin": "installed-codex-skill",
+      "sourceFile": "claim_continuity.py",
+      "sha256": "cc22965f59ccdd4148bacc935962ad889292b703e60eaab07c92587b33ad6444",
+      "bytes": 24990
+    },
+    {
+      "path": "skills/task-forest/scripts/codex_hooks.py",
+      "origin": "installed-codex-skill",
+      "sourceFile": "codex_hooks.py",
+      "sha256": "acfad7e4fbc2c8f815199a69ad763f9e753faac865ad60177429cb5e03e2c584",
+      "bytes": 2620
+    },
+    {
+      "path": "skills/task-forest/scripts/continuation_checkpoint.py",
+      "origin": "installed-codex-skill",
+      "sourceFile": "continuation_checkpoint.py",
+      "sha256": "c708941e525917f0fe28b32fea43434a4e3996a457c1802a2627b0b16867af87",
+      "bytes": 20787
+    },
+    {
+      "path": "skills/task-forest/scripts/failed_run_recovery.py",
+      "origin": "installed-codex-skill",
+      "sourceFile": "failed_run_recovery.py",
+      "sha256": "46aca2861974e7d934d7884f2e4bacbd8a79480b1d974e135073ebd5c50635dd",
+      "bytes": 114284
+    },
+    {
+      "path": "skills/task-forest/scripts/queue_policy.py",
+      "origin": "installed-codex-skill",
+      "sourceFile": "queue_policy.py",
+      "sha256": "502873c2b79dbe1c3fdd05512c339abcb32ff261a02f9120bc63c4ae3d186371",
+      "bytes": 12047
+    },
+    {
+      "path": "skills/task-forest/scripts/task_forest.py",
+      "origin": "installed-codex-skill",
+      "sourceFile": "task_forest.py",
+      "sha256": "f418beb0b48a7c363a333f3e25b2bfd8d74b4b1446c4b50e3474101b3057d888",
+      "bytes": 149938
+    },
+    {
+      "path": "skills/task-forest/scripts/task_forest_activity.py",
+      "origin": "installed-codex-skill",
+      "sourceFile": "task_forest_activity.py",
+      "sha256": "419f61c00919331871cfc34a960d971bbf56a501d909559991f90ce6888dc895",
+      "bytes": 49862
+    },
+    {
+      "path": "skills/task-forest/scripts/task_forest_completion.py",
+      "origin": "installed-codex-skill",
+      "sourceFile": "task_forest_completion.py",
+      "sha256": "bb113837131f0c9ba09ac5bdf05182982acf8244c21ac523177914d759701946",
+      "bytes": 26615
+    },
+    {
+      "path": "skills/task-forest/scripts/task_forest_delivery.py",
+      "origin": "installed-codex-skill",
+      "sourceFile": "task_forest_delivery.py",
+      "sha256": "449caf7849b9c09c572ab1353c66c4338efa20dce16a6704cba8003e8ecd48ed",
+      "bytes": 17316
+    },
+    {
+      "path": "skills/task-forest/scripts/task_forest_lock_recovery.py",
+      "origin": "installed-codex-skill",
+      "sourceFile": "task_forest_lock_recovery.py",
+      "sha256": "48f7f5505dc3166e6db860b778ed8f88f38d42d8463b182b6efab72361f4ccfc",
+      "bytes": 6032
+    },
+    {
+      "path": "skills/task-forest/scripts/task_forest_ordering.py",
+      "origin": "installed-codex-skill",
+      "sourceFile": "task_forest_ordering.py",
+      "sha256": "a0f146131ce4eaaaa7065e6b8019c917667b1b77673fdefab083fe5d68da5748",
+      "bytes": 5245
+    },
+    {
+      "path": "skills/task-forest/scripts/task_forest_plan.py",
+      "origin": "installed-codex-skill",
+      "sourceFile": "task_forest_plan.py",
+      "sha256": "9f1a18e38d226777390ce1e66a951a98194217e2835e427a3969c99c4b44e7a6",
+      "bytes": 18099
+    },
+    {
+      "path": "skills/task-forest/scripts/task_forest_resources.py",
+      "origin": "installed-codex-skill",
+      "sourceFile": "task_forest_resources.py",
+      "sha256": "b468e2c9480c0b2c57ca1bdb643e7fb9420ab029602b4fe01b0b59c67444352d",
+      "bytes": 39681
+    },
+    {
+      "path": "skills/task-forest/scripts/task_forest_storage.py",
+      "origin": "installed-codex-skill",
+      "sourceFile": "task_forest_storage.py",
+      "sha256": "99b35aa30b605bd931708d5d8764d2c8bdfbbf17b22f9b0fdcb636e12be92df5",
+      "bytes": 1923
+    },
+    {
+      "path": "skills/task-forest/scripts/task_forest_workflow.py",
+      "origin": "installed-codex-skill",
+      "sourceFile": "task_forest_workflow.py",
+      "sha256": "6568cad5d2773c9fd4d9a562bc03eb59d31466f37df1708bdbacb9744cd118d7",
+      "bytes": 63525
+    },
+    {
+      "path": "tests/test_lock_recovery.py",
+      "origin": "installed-codex-skill",
+      "sourceFile": "test_lock_recovery.py",
+      "sha256": "27016ec1220877e58207fdf54ca28f2b9b2d60b020b4f0482d09ddff25e66a61",
+      "bytes": 3989
+    },
+    {
+      "path": "tests/test_recovery_contract.py",
+      "origin": "installed-codex-skill",
+      "sourceFile": "test_recovery_contract.py",
+      "sha256": "7466898cd9b0aa1239ddce611152d1dec7493eab14d3ddaff88b965d85f01930",
+      "bytes": 12293
+    },
+    {
+      "path": "tests/test_resource_recovery.py",
+      "origin": "installed-codex-skill",
+      "sourceFile": "test_resource_recovery.py",
+      "sha256": "ce5ec2ea339eb6052362a7677afebaba872dfe78802efe7a0656ae2b98d196f5",
+      "bytes": 2358
+    },
+    {
+      "path": "tests/test_task_claims.py",
+      "origin": "installed-codex-skill",
+      "sourceFile": "test_task_claims.py",
+      "sha256": "3d3ab5d9d7908d07ce8af6eaa0d9df3b8e635bf220b32830523e60de3f2f0804",
+      "bytes": 4704
+    },
+    {
+      "path": "skills/task-forest/SKILL.md",
+      "origin": "installed-codex-skill",
+      "sourceFile": "SKILL.md",
+      "sha256": "67fbd1c993297475d10f2092dda60be575802ea281530f56ca9e0945c05529fc",
+      "bytes": 8306
+    },
+    {
+      "path": "skills/task-forest/scripts/codex_r4_probe.py",
+      "origin": "registered-queue-runtime",
+      "sourceFile": "codex_r4_probe.py",
+      "sha256": "54b5f9e395776afd534c308b30fee8fcd3f0adfec75dede1e3a4137ae7649c87",
+      "bytes": 7599
+    },
+    {
+      "path": "skills/task-forest/scripts/codex_wake_adapter.py",
+      "origin": "registered-queue-runtime",
+      "sourceFile": "codex_wake_adapter.py",
+      "sha256": "bff9a9121b4a91ca753862895692f55d6eb0ab33a617f624962a7ca183655592",
+      "bytes": 15973
+    },
+    {
+      "path": "skills/task-forest/scripts/continuation_batch.py",
+      "origin": "registered-queue-runtime",
+      "sourceFile": "continuation_batch.py",
+      "sha256": "cc2b911020b02b6be0c8c38c5ecfad1d540bced1fedae8971e9aa9b7cd20aa82",
+      "bytes": 39044
+    },
+    {
+      "path": "skills/task-forest/scripts/install_workflow.py",
+      "origin": "registered-queue-runtime",
+      "sourceFile": "install_workflow.py",
+      "sha256": "85472b1d56faedff5b6c4a7868ae5e618f8bb93849fb2415e1f364324846b600",
+      "bytes": 40418
+    },
+    {
+      "path": "skills/task-forest/scripts/queue_release.py",
+      "origin": "registered-queue-runtime",
+      "sourceFile": "queue_release.py",
+      "sha256": "710e8b9207b9e436e053c563bd9163d807526b3a70fb9558c75535b0f8a552bf",
+      "bytes": 61725
+    },
+    {
+      "path": "skills/task-forest/scripts/queue_routes.py",
+      "origin": "registered-queue-runtime",
+      "sourceFile": "queue_routes.py",
+      "sha256": "ad30531c16252ed5bf6308bba0c27e2eda4d55e30edc8bfac08a7e38f0948dac",
+      "bytes": 15836
+    },
+    {
+      "path": "skills/task-forest/scripts/resource_queue.py",
+      "origin": "registered-queue-runtime",
+      "sourceFile": "resource_queue.py",
+      "sha256": "e86cf946aa16136fe0fb2e86adc82e7d3c61b85af43d570bbaad5e2dd27fadc1",
+      "bytes": 141321
+    },
+    {
+      "path": "skills/task-forest/scripts/task_forest_coordination.py",
+      "origin": "registered-queue-runtime",
+      "sourceFile": "task_forest_coordination.py",
+      "sha256": "69b334ed24478a785927016a87bc8f0eeac4af3bfe79854f2f7b1fbfddc62d7e",
+      "bytes": 6172
+    },
+    {
+      "path": "skills/task-forest/scripts/task_forest_dispatch.py",
+      "origin": "registered-queue-runtime",
+      "sourceFile": "task_forest_dispatch.py",
+      "sha256": "bffb14b87fcfc0ec6ce80c864925755a3632c4384d70676539fc88709916ca16",
+      "bytes": 22855
+    },
+    {
+      "path": "skills/task-forest/scripts/windows_processes.py",
+      "origin": "registered-queue-runtime",
+      "sourceFile": "windows_processes.py",
+      "sha256": "499fa061fa113a21fd57b1bd752ebe6c7c3af77b188af3f460b102783c7b616d",
+      "bytes": 4023
+    },
+    {
+      "path": "skills/task-forest/scripts/workflow_control.py",
+      "origin": "registered-queue-runtime",
+      "sourceFile": "workflow_control.py",
+      "sha256": "422682a27b7fa573900ed62ff3372161e68b47ba3a0af4d537c510d27e4f1b25",
+      "bytes": 13584
+    },
+    {
+      "path": "tests/test_checkpoint.py",
+      "origin": "verseclaw-queue-tests",
+      "sourceFile": "test_checkpoint.py",
+      "sha256": "4d07bbd62b8a34ad37c7050cf5add9b18729aaff5a8e0fef5159896933d5f92c",
+      "bytes": 8043
+    },
+    {
+      "path": "tests/test_codex_r4_live.py",
+      "origin": "verseclaw-queue-tests",
+      "sourceFile": "test_codex_r4_live.py",
+      "sha256": "587a79ac4e453f559dc7f31c466b8195393603ad3c90bd1aa5dcebdd2aaff085",
+      "bytes": 41891
+    },
+    {
+      "path": "tests/test_codex_r4_probe.py",
+      "origin": "verseclaw-queue-tests",
+      "sourceFile": "test_codex_r4_probe.py",
+      "sha256": "9b9d499a748f6c1f58a895832643a2f23ac1039a0cc55210a70e01ffabbeb0ab",
+      "bytes": 24167
+    },
+    {
+      "path": "tests/test_completion_control.py",
+      "origin": "verseclaw-queue-tests",
+      "sourceFile": "test_completion_control.py",
+      "sha256": "9a01a5f748c5ffbe00b261a44696000a08c2d00a367af7e76acd27fcafa2dd58",
+      "bytes": 12483
+    },
+    {
+      "path": "tests/test_failed_run_recovery.py",
+      "origin": "verseclaw-queue-tests",
+      "sourceFile": "test_failed_run_recovery.py",
+      "sha256": "55b8a6ec047e5f83c53289c60dfbdc05ca4f7ce676f8e649a2cd998d7e37e3e1",
+      "bytes": 79557
+    },
+    {
+      "path": "tests/test_prelaunch_retry.py",
+      "origin": "verseclaw-queue-tests",
+      "sourceFile": "test_prelaunch_retry.py",
+      "sha256": "1ac0defbefdc9f786901acf94f647cae7734cdc54e03c236e1581826a89d3c38",
+      "bytes": 31758
+    },
+    {
+      "path": "tests/test_resource_queue.py",
+      "origin": "verseclaw-queue-tests",
+      "sourceFile": "test_resource_queue.py",
+      "sha256": "050f3ac8297fb75c80ad0a99847f058f714a20aaed593325bec7849a2b6c3ad5",
+      "bytes": 22712
+    },
+    {
+      "path": "tests/test_scratch_cleanup.py",
+      "origin": "verseclaw-queue-tests",
+      "sourceFile": "test_scratch_cleanup.py",
+      "sha256": "982b683fe962926aa134f2944895e4ebc8fba29ea67cf0806a5e5a4ced933aa4",
+      "bytes": 7743
+    },
+    {
+      "path": "tests/test_task_forest_activity.py",
+      "origin": "verseclaw-queue-tests",
+      "sourceFile": "test_task_forest_activity.py",
+      "sha256": "fe9507d6b13fdd20354cf92a287e423c2abbf013f3070d9c25c4a90d3d48dda3",
+      "bytes": 25628
+    },
+    {
+      "path": "tests/test_task_forest_delivery.py",
+      "origin": "verseclaw-queue-tests",
+      "sourceFile": "test_task_forest_delivery.py",
+      "sha256": "9d54acdeeff24bb90798a1c9d694a603e26e7738e47901b733f7b33b6315869a",
+      "bytes": 29476
+    },
+    {
+      "path": "tests/test_task_forest_dispatch.py",
+      "origin": "verseclaw-queue-tests",
+      "sourceFile": "test_task_forest_dispatch.py",
+      "sha256": "4404e7f35656231e6e2600e528ccbe7056fdecc8392599d245e567f46215c985",
+      "bytes": 12346
+    },
+    {
+      "path": "tests/test_task_forest_storage.py",
+      "origin": "verseclaw-queue-tests",
+      "sourceFile": "test_task_forest_storage.py",
+      "sha256": "95acb056ea266bfd4e2df4e360469e679a8382cf98d2280d6cd31ea241033d6e",
+      "bytes": 7543
+    },
+    {
+      "path": "tests/test_workflow.py",
+      "origin": "verseclaw-queue-tests",
+      "sourceFile": "test_workflow.py",
+      "sha256": "1ed6811bee209401bbe74eba3da1e16b5124c208dbd4bf88ba159774357dc9b7",
+      "bytes": 173183
+    },
+    {
+      "path": "LICENSE",
+      "origin": "verseclaw-license",
+      "sourceFile": "LICENSE",
+      "sha256": "74a70936b58081c56708284769b33f27fa65049cad0609742cf17a8a63e7c809",
+      "bytes": 1071
+    }
+  ],
+  "additionalInputs": [
+    {
+      "origin": "original-project-installer",
+      "sourceFile": "install_workflow.py",
+      "sha256": "f1a6612ce657cc5b29b1736e85e4fb00fa64ac6bf1d490db96b4644d02ea1f78",
+      "bytes": 38356,
+      "components": [
+        "patch_storage"
+      ]
+    }
+  ]
+}

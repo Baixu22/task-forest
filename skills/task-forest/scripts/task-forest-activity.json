@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "t3ProjectId": null,
+  "stages": [
+    "梳理",
+    "开发",
+    "自检",
+    "独立验收",
+    "合入",
+    "收口"
+  ],
+  "roles": [
+    "planning",
+    "development",
+    "verification",
+    "review",
+    "integration",
+    "closeout"
+  ],
+  "reviewModel": null,
+  "activityMinutes": 15
+}

@@ -1,0 +1,47 @@
+{
+  "goal": "完成当前任务并交付可复核的实现和证据",
+  "harness": "harness/specs/tasks/example.md",
+  "resources": {
+    "memoryMiB": 1024,
+    "diskMiB": 80,
+    "maxSeconds": 600
+  },
+  "steps": [
+    {
+      "stage": "梳理",
+      "task": "核对需求和当前候选",
+      "exit": "明确完成条件",
+      "weight": 10
+    },
+    {
+      "stage": "开发",
+      "task": "实现要求的行为",
+      "exit": "形成可验证候选",
+      "weight": 40
+    },
+    {
+      "stage": "自检",
+      "task": "执行相关回归",
+      "exit": "命令通过且回收已核验",
+      "weight": 25
+    },
+    {
+      "stage": "独立验收",
+      "task": "按项目要求核对候选",
+      "exit": "验收报告通过",
+      "weight": 15
+    },
+    {
+      "stage": "合入",
+      "task": "按项目流程集成",
+      "exit": "核对目标分支提交",
+      "weight": 7
+    },
+    {
+      "stage": "收口",
+      "task": "保存完成提案和证据",
+      "exit": "受管完成并回读节点",
+      "weight": 3
+    }
+  ]
+}
